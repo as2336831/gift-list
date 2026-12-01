@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>You’re invited to test Gift List</title>
+    <meta
+      name="description"
+      content="You’re invited to try Gift List, a family wish list app in testing. See the overview, then jump in — sign-in uses a magic link emailed to you."
+    />
+    <link rel="canonical" href="https://as2336831.github.io/gift-list/welcome/" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="theme-color" content="#7C3AED" />
+    <meta name="robots" content="noindex" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://as2336831.github.io/gift-list/welcome/" />
+    <meta property="og:title" content="You’re invited to test Gift List" />
+    <meta
+      property="og:description"
+      content="A family wish list app in testing. See the overview, then try it — sign-in uses a magic link emailed to you."
+    />
+    <meta property="og:image" content="https://as2336831.github.io/gift-list/welcome/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gift List — The family wish list that keeps the surprise." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="You’re invited to test Gift List" />
+    <meta
+      name="twitter:description"
+      content="A family wish list app in testing. See the overview, then try it — sign-in uses a magic link emailed to you."
+    />
+    <meta name="twitter:image" content="https://as2336831.github.io/gift-list/welcome/og.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --violet: #7c3aed;
+        --violet-pressed: #6d28d9;
+        --tint: #ede9fe;
+        --text: #1f2937;
+        --muted: #4b5563;
+        --card: #ffffff;
+        --line: #e5e7eb;
+        --shadow: 0 8px 20px rgba(31, 41, 55, 0.06);
+        --shadow-lg: 0 16px 40px rgba(31, 41, 55, 0.12);
+        --radius: 16px;
+        --sticky-h: 76px;
+        --app: /gift-list/app/?help=1;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      body {
+        background: var(--cream);
+        color: var(--text);
+        font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        font-synthesis: none;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(var(--sticky-h) + env(safe-area-inset-bottom, 0px));
+      }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: var(--violet); }
+      h1, h2, .logo-word, .btn, .eyebrow, .slide-label {
+        font-family: Nunito, system-ui, sans-serif;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: var(--violet);
+        color: #fff;
+        padding: 8px 12px;
+        z-index: 100;
+      }
+      .skip:focus { left: 12px; top: 12px; }
+      .wrap {
+        width: min(880px, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+      .hero {
+        padding: 1.75rem 0 1.25rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        background: var(--tint);
+        color: var(--violet);
+        font-weight: 800;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 0.85rem;
+      }
+      h1 {
+        font-weight: 800;
+        font-size: clamp(1.85rem, 7vw, 2.6rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+      }
+      .lede { font-size: 1.125rem; margin-bottom: 0.65rem; }
+      .note { color: var(--muted); margin-bottom: 1.15rem; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 0.85rem 1.5rem;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        background: var(--violet);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+        width: 100%;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--violet-pressed); }
+      .btn:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; }
+      .hero .btn { margin-bottom: 1.5rem; }
+      .deck-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0.25rem 0 0.85rem;
+        flex-wrap: wrap;
+      }
+      h2 { font-weight: 800; font-size: 1.2rem; }
+      .hint { color: var(--muted); font-size: 0.95rem; }
+      .slide {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        margin-bottom: 1rem;
+      }
+      .slide-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 0.85rem 0.4rem;
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .slide button.frame {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: #f3f0ea;
+        cursor: zoom-in;
+      }
+      .slide img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: #f3f0ea;
+      }
+      .footer-cta {
+        padding: 1.5rem 0 2rem;
+        text-align: center;
+      }
+      .footer-cta p { color: var(--muted); margin-top: 0.85rem; }
+      .sticky {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background: rgba(250, 247, 242, 0.94);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+      }
+      .sticky .btn { min-height: 52px; font-size: 1.12rem; }
+      @media (min-width: 640px) {
+        .btn { width: auto; min-width: 280px; }
+        .sticky .inner { width: min(880px, calc(100% - 2rem)); margin-inline: auto; }
+        .sticky .btn { width: 100%; }
+      }
+      /* Lightbox */
+      .lb {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(31, 41, 55, 0.92);
+        flex-direction: column;
+      }
+      .lb.open { display: flex; }
+      .lb-bar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 0.7rem calc(0.35rem);
+        color: #fff;
+        font-family: Nunito, system-ui, sans-serif;
+        font-weight: 700;
+      }
+      .lb-bar button {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.35);
+        border-radius: 10px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .lb-scroller {
+        flex: 1 1 auto;
+        overflow: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-x pan-y pinch-zoom;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .lb-scroller img {
+        height: min(100%, 100dvh - 64px);
+        width: auto;
+        max-width: none;
+        margin: 0 auto;
+      }
+      body.lb-open { overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#try">Skip to Try Gift List now</a>
+    <header class="hero wrap">
+      <p class="eyebrow">Invitation · in testing</p>
+      <h1>You’re invited to test Gift List</h1>
+      <p class="lede">
+        Gift List is a family wish list app: share gifts from any store, claim them in secret, and keep the surprise.
+      </p>
+      <p class="note">
+        This is an early testing build, so things may change or break. Sign-in uses a magic link emailed to you — no password needed. After you try it, please use the Send feedback button in the app.
+      </p>
+      <a class="btn" id="try" href="/gift-list/app/?help=1">Try Gift List now</a>
+    </header>
+
+    <main class="wrap">
+      <div class="deck-head">
+        <h2>The pitch deck</h2>
+        <p class="hint">Tap a slide to enlarge. Swipe or scroll to read it, or turn your phone sideways.</p>
+      </div>
+
+      <article class="slide" id="slide-1">
+        <div class="slide-label"><span>Slide 1 of 8</span><span>Title</span></div>
+        <button class="frame" type="button" data-slide="0" aria-label="Enlarge slide 1: Gift List — The family wish list that keeps the surprise">
+          <img src="slides/slide-01.webp" width="1920" height="1080" alt="Gift List — The family wish list that keeps the surprise. Early stage, in testing." />
+        </button>
+      </article>
+      <article class="slide" id="slide-2">
+        <div class="slide-label"><span>Slide 2 of 8</span><span>The problem</span></div>
+        <button class="frame" type="button" data-slide="1" aria-label="Enlarge slide 2: The problem — family gift-giving still runs on group texts and guesswork">
+          <img src="slides/slide-02.webp" width="1920" height="1080" alt="The problem: family gift-giving still runs on group texts and guesswork, leading to duplicate gifts, lost lists, and spoiled surprises." />
+        </button>
+      </article>
+      <article class="slide" id="slide-3">
+        <div class="slide-label"><span>Slide 3 of 8</span><span>The solution</span></div>
+        <button class="frame" type="button" data-slide="2" aria-label="Enlarge slide 3: The solution — one shared place for every family wish list">
+          <img src="slides/slide-03.webp" width="1920" height="1080" alt="The solution: one shared place for every family wish list, with invites, store links, barcode scan, secret claims, price-drop alerts, and a kid-friendly design." />
+        </button>
+      </article>
+      <article class="slide" id="slide-4">
+        <div class="slide-label"><span>Slide 4 of 8</span><span>How it works</span></div>
+        <button class="frame" type="button" data-slide="3" aria-label="Enlarge slide 4: In the app today — how it works">
+          <img src="slides/slide-04.webp" width="1920" height="1080" alt="How it works: add a gift, invite family, claim in secret, and track your claims." />
+        </button>
+      </article>
+      <article class="slide" id="slide-5">
+        <div class="slide-label"><span>Slide 5 of 8</span><span>Business model</span></div>
+        <button class="frame" type="button" data-slide="4" aria-label="Enlarge slide 5: Business model — yearly plans and store links">
+          <img src="slides/slide-05.webp" width="1920" height="1080" alt="Business model: yearly plans for individuals and families, plus affiliate store links. Pre-revenue, planned prices not live yet." />
+        </button>
+      </article>
+      <article class="slide" id="slide-6">
+        <div class="slide-label"><span>Slide 6 of 8</span><span>Timing and founder</span></div>
+        <button class="frame" type="button" data-slide="5" aria-label="Enlarge slide 6: Timing and founder — why now, and why me">
+          <img src="slides/slide-06.webp" width="1920" height="1080" alt="Why now, and why me: holiday retail timing, and founder Anthony Smith of Kenosha, Wisconsin." />
+        </button>
+      </article>
+      <article class="slide" id="slide-7">
+        <div class="slide-label"><span>Slide 7 of 8</span><span>Roadmap</span></div>
+        <button class="frame" type="button" data-slide="6" aria-label="Enlarge slide 7: Roadmap — the next 90 days and beyond">
+          <img src="slides/slide-07.webp" width="1920" height="1080" alt="Roadmap: the next 90 days, 2027 plans, and later steps." />
+        </button>
+      </article>
+      <article class="slide" id="slide-8">
+        <div class="slide-label"><span>Slide 8 of 8</span><span>The ask</span></div>
+        <button class="frame" type="button" data-slide="7" aria-label="Enlarge slide 8: The ask — what I’m asking for">
+          <img src="slides/slide-08.webp" width="1920" height="1080" alt="The ask: guidance, mentorship, and small non-dilutive funding. Contact: giftlistapp.hello@gmail.com." />
+        </button>
+      </article>
+
+      <section class="footer-cta" id="try-again">
+        <a class="btn" href="/gift-list/app/?help=1">Try Gift List now</a>
+        <p>Questions or ideas? After you sign in, use the Send feedback button in Settings.</p>
+      </section>
+    </main>
+
+    <div class="sticky" role="navigation" aria-label="Open Gift List">
+      <div class="inner">
+        <a class="btn" href="/gift-list/app/?help=1">Try Gift List now</a>
+      </div>
+    </div>
+
+    <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lb-bar">
+        <button type="button" id="lb-prev" aria-label="Previous slide">‹</button>
+        <span id="lb-title">Slide 1 of 8</span>
+        <div style="display:flex;gap:0.4rem">
+          <button type="button" id="lb-next" aria-label="Next slide">›</button>
+          <button type="button" id="lb-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lb-scroller" id="lb-scroller">
+        <img id="lb-img" alt="" />
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var slides = [
+          { src: "slides/slide-01.webp", title: "Slide 1 of 8", alt: "Gift List — The family wish list that keeps the surprise." },
+          { src: "slides/slide-02.webp", title: "Slide 2 of 8", alt: "The problem: family gift-giving still runs on group texts and guesswork." },
+          { src: "slides/slide-03.webp", title: "Slide 3 of 8", alt: "The solution: one shared place for every family wish list." },
+          { src: "slides/slide-04.webp", title: "Slide 4 of 8", alt: "How it works in the app today." },
+          { src: "slides/slide-05.webp", title: "Slide 5 of 8", alt: "Business model: yearly plans and store links." },
+          { src: "slides/slide-06.webp", title: "Slide 6 of 8", alt: "Timing and founder: why now, and why me." },
+          { src: "slides/slide-07.webp", title: "Slide 7 of 8", alt: "Roadmap: the next 90 days and beyond." },
+          { src: "slides/slide-08.webp", title: "Slide 8 of 8", alt: "The ask: what I’m asking for." }
+        ];
+        var lb = document.getElementById("lightbox");
+        var img = document.getElementById("lb-img");
+        var title = document.getElementById("lb-title");
+        var scroller = document.getElementById("lb-scroller");
+        var index = 0;
+        var lastFocus = null;
+
+        function show(i) {
+          index = (i + slides.length) % slides.length;
+          var s = slides[index];
+          img.src = s.src;
+          img.alt = s.alt;
+          title.textContent = s.title;
+          scroller.scrollLeft = 0;
+          scroller.scrollTop = 0;
+        }
+        function open(i) {
+          lastFocus = document.activeElement;
+          show(i);
+          lb.hidden = false;
+          lb.classList.add("open");
+          document.body.classList.add("lb-open");
+          document.getElementById("lb-close").focus();
+        }
+        function close() {
+          lb.classList.remove("open");
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        document.querySelectorAll("button.frame").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            open(Number(btn.getAttribute("data-slide") || 0));
+          });
+        });
+        document.getElementById("lb-close").addEventListener("click", close);
+        document.getElementById("lb-prev").addEventListener("click", function () { show(index - 1); });
+        document.getElementById("lb-next").addEventListener("click", function () { show(index + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft") show(index - 1);
+          if (e.key === "ArrowRight") show(index + 1);
+        });
+
+        // Swipe between slides in the lightbox
+        var startX = null;
+        scroller.addEventListener("touchstart", function (e) {
+          if (e.changedTouches.length === 1) startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        scroller.addEventListener("touchend", function (e) {
+          if (startX == null) return;
+          var dx = e.changedTouches[0].clientX - startX;
+          startX = null;
+          if (Math.abs(dx) < 60) return;
+          if (scroller.scrollWidth - scroller.clientWidth > 40) return; // panning a zoomed slide
+          if (dx < 0) show(index + 1);
+          else show(index - 1);
+        }, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
